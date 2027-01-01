@@ -77,6 +77,8 @@ public abstract class AbstractOscalConvertSubcommand
     if (!cmdLine.hasOption("to")) {
       throw new InvalidArgumentException("Missing required option: to");
     }
+
+    super.validateOptions(callingContext, cmdLine);
   }
 
   @NonNull

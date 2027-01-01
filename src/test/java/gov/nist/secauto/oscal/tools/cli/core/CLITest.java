@@ -85,6 +85,10 @@ public class CLITest {
     for (String cmd : commands) {
       values.add(Arguments.of(new String[] { cmd, "validate", "-h" }, ExitCode.OK, null));
       values.add(Arguments.of(new String[] { cmd, "convert", "-h" }, ExitCode.OK, null));
+      values.add(Arguments.of(new String[] { cmd, "convert", "--to=json" }, ExitCode.INVALID_COMMAND, null));
+      values.add(Arguments.of(
+          new String[] { cmd, "convert", "--to=foo", "src/test/resources/cli/example_" + cmd + "_valid.json" },
+          ExitCode.INVALID_COMMAND, null));
 
       for (Format format : Format.values()) {
         path = Paths.get("src/test/resources/cli/example_" + cmd + "_invalid" + format.getDefaultExtension());
